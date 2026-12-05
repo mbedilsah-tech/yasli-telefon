@@ -249,27 +249,28 @@ class MainActivity : ComponentActivity() {
                 .fillMaxSize()
                 .background(Renk.Zemin)
                 .pointerInput(Unit) { detectTapGestures { } } // alttaki ekrana dokunulmasın
-                .padding(horizontal = 22.dp, vertical = 36.dp),
+                .padding(horizontal = 18.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Avatar(o.isim, o.kisiId, 180.dp)
-            Spacer(Modifier.height(24.dp))
+            // Fotoğraf boş kalan yerin tamamını kaplar: ekranın yaklaşık yarısı
+            BuyukFoto(o.isim, o.kisiId, Modifier.fillMaxWidth().weight(1f))
+            Spacer(Modifier.height(16.dp))
             Text(
-                o.isim.uppercase(TR), fontSize = 42.sp, lineHeight = 46.sp, fontWeight = FontWeight.Bold,
+                o.isim.uppercase(TR), fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold,
                 color = Renk.Murekkep, textAlign = TextAlign.Center, maxLines = 2
             )
             if (o.isim != o.numara) {
                 Spacer(Modifier.height(6.dp))
                 Text(o.numara, fontSize = 26.sp, color = Renk.Soluk)
             }
-            Spacer(Modifier.weight(1f))
-            BuyukDugme("ARA", Renk.Yesil, yukseklik = 120.dp, fontBoyu = 42.sp, ikon = R.drawable.ik_telefon) {
+            Spacer(Modifier.height(16.dp))
+            BuyukDugme("ARA", Renk.Yesil, yukseklik = 110.dp, fontBoyu = 42.sp, ikon = R.drawable.ik_telefon) {
                 val numara = o.numara
                 onay.value = null
                 Veri.ara(this@MainActivity, numara)
             }
-            Spacer(Modifier.height(18.dp))
-            BuyukDugme("KAPAT", Renk.Kirmizi, yukseklik = 120.dp, fontBoyu = 42.sp, ikon = R.drawable.ik_kapat) {
+            Spacer(Modifier.height(14.dp))
+            BuyukDugme("KAPAT", Renk.Kirmizi, yukseklik = 110.dp, fontBoyu = 42.sp, ikon = R.drawable.ik_kapat) {
                 onay.value = null
             }
         }

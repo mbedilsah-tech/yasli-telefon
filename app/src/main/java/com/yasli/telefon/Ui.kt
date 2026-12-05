@@ -97,6 +97,31 @@ fun Avatar(isim: String, kisiId: Long?, boyut: Dp) {
     }
 }
 
+/** Ekranın büyük kısmını kaplayan, köşeleri yuvarlak kişi fotoğrafı. Fotoğraf yoksa kocaman baş harf. */
+@Composable
+fun BuyukFoto(isim: String, kisiId: Long?, modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
+    val foto by produceState<Bitmap?>(initialValue = null, kisiId, fotoSurumu.intValue) {
+        value = if (kisiId != null) withContext(Dispatchers.IO) { Veri.kisiFotosu(ctx, kisiId) } else null
+    }
+    Box(
+        modifier = modifier.clip(RoundedCornerShape(32.dp)).background(avatarRengi(isim)),
+        contentAlignment = Alignment.Center
+    ) {
+        val f = foto
+        if (f != null) {
+            Image(
+                bitmap = f.asImageBitmap(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Text(text = basHarf(isim), color = Color.White, fontSize = 160.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
 /** Arama ekranındaki gibi kocaman düğme. */
 @Composable
 fun BuyukDugme(
